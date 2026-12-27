@@ -1,0 +1,80 @@
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "8000:80"
+    volumes:
+      - "./nginx-data-store/nginx.conf:/etc/nginx/nginx.conf:ro"
+    depends_on:
+      - authserver1
+      - authserver2
+      - authserver3
+      - paymentserver1
+      - paymentserver2
+      - paymentserver3
+      - orderserver1
+      - orderserver2
+      - orderserver3
+
+  authserver1:
+    build: ./auth-server  
+    environment:
+      SID: FIRST
+    ports:
+      - "5001:5000"
+
+  authserver2:
+    build: ./auth-server
+    environment:
+      SID: SECOND
+    ports:
+      - "5002:5000"
+
+  authserver3:
+    build: ./auth-server    
+    environment:
+      SID: THREE
+    ports:
+      - "5003:5000"
+  
+  paymentserver1:
+    build: ./payment-server  
+    environment:
+      SID: FIRST
+    ports:
+      - "6001:5000"
+
+  paymentserver2:
+    build: ./payment-server
+    environment:
+      SID: SECOND
+    ports:
+      - "6002:5000"
+
+  paymentserver3:
+    build: ./payment-server 
+    environment:
+      SID: THREE
+    ports:
+      - "6003:5000"
+
+  orderserver1:
+    build: ./order-server
+    environment:
+      SID: FIRST
+    ports:
+      - "7001:5000"
+
+  orderserver2:
+    build: ./order-server
+    environment:
+      SID: SECOND
+    ports:
+      - "7002:5000"
+
+  orderserver3:
+    build: ./order-server
+    environment:
+      SID: THREE
+    ports:
+      - "7003:5000"
