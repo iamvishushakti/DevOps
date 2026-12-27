@@ -1,5 +1,13 @@
 
-# Ignore node_modules everywhere (root + nested folders)
+# Windows system files
+desktop.ini
+**/desktop.ini
+Thumbs.db
+**/Thumbs.db
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Node modules (all nested folders)
 node_modules/
 **/node_modules/
 
@@ -12,6 +20,6 @@ node_modules/
 *.log
 npm-debug.log*
 
-# OS files
+# macOS files
 .DS_Store
-Thumbs.db
+**/.DS_Store
