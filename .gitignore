@@ -1,0 +1,17 @@
+
+# Ignore node_modules everywhere (root + nested folders)
+node_modules/
+**/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "8000:80"
+    volumes:
+      - "D:/ME/study/NEGINX/p1/nginx-data-store/nginx.conf:/etc/nginx/nginx.conf:ro"
+    depends_on:
+      - server1
+      - server2
+      - server3
+
+  server1:
+    build: ./server  
+    environment:
+      SID: FIRST
+    ports:
+      - "5001:5000"
+
+  server2:
+    build: ./server
+    environment:
+      SID: SECOND
+    ports:
+      - "5002:5000"
+
+  server3:
+    build: ./server    
+    environment:
+      SID: THREE
+    ports:
+      - "5003:5000"
